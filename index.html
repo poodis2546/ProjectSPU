@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Excel to App</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <h1>แปลงไฟล์ Excel เป็นแอปใช้งาน</h1>
+        <p>อัปโหลดไฟล์จาก SharePoint (ดาวน์โหลดมาเป็น .xlsx/.csv ก่อน) แล้วใช้งานข้อมูลแบบแอปได้ทันที</p>
+      </header>
+
+      <section class="panel controls">
+        <label class="file-input">
+          <span>เลือกไฟล์ Excel/CSV</span>
+          <input id="fileInput" type="file" accept=".xlsx,.xls,.csv" />
+        </label>
+
+        <label>
+          ชีต
+          <select id="sheetSelect" disabled>
+            <option>ยังไม่มีข้อมูล</option>
+          </select>
+        </label>
+
+        <label>
+          ค้นหา
+          <input id="searchInput" type="search" placeholder="พิมพ์เพื่อค้นหา..." disabled />
+        </label>
+
+        <button id="downloadBtn" disabled>ดาวน์โหลดข้อมูลที่กรองแล้ว (CSV)</button>
+      </section>
+
+      <section class="panel stats" id="stats"></section>
+
+      <section class="panel table-wrap">
+        <table id="dataTable">
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+        <p id="emptyState">ยังไม่มีข้อมูล กรุณาเลือกไฟล์ก่อน</p>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
